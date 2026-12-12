@@ -21,7 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install ninja llvm libarchive pkg-config go meson pipx
+          brew install ninja llvm lld libarchive pkg-config go meson pipx
           pipx install meson || true
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           # Xcode 16.4 不认 downloadComponent，用 xcrun 检查 Metal 即可
@@ -62,24 +62,24 @@ jobs:
           export PATH="$LLVM_BIN:$PATH"
           ls -1 "$LLVM_BIN" | grep -E '^(ld|lld)' || true
 
-          # ===== 关键：macOS clang 的 -fuse-ld=lld 走的是内部查找表，
-          # 只认 Apple 自带 ld / ld64.lld / ld.lld 这几个名字，不认任意外部路径。
-          # 绕法：把 ld64.lld 放到 /usr/local/bin/lld，clang 直接按名字找到。
-          # 先确认 llvm 里到底有哪些: 
-          ls -1 "$LLVM_BIN" | grep -Ei 'ld|lld' | head -20
-
-          LINKER=""
+          # ===== brew lld 才带 ld64.lld / ld.lld 二进制（llvm formula 不含）
+          LLD_BIN="$(brew --prefix lld)/bin"
+          ls -1 "$LLD_BIN" || true
           for cand in ld64.lld ld.lld lld; do
-            [ -x "$LLVM_BIN/$cand" ] && LINKER="$LLVM_BIN/$cand" && break
+            if [ -x "$LLD_BIN/$cand" ]; then
+              sudo ln -sf "$LLD_BIN/$cand" /usr/local/bin/ld64.lld
+              sudo ln -sf "$LLD_BIN/$cand" /usr/local/bin/ld.lld
+              sudo ln -sf "$LLD_BIN/$cand" /usr/local/bin/lld
+              echo "linked $cand"
+              break
+            fi
           done
-          echo "LINKER = $LINKER"
-          if [ -n "$LINKER" ]; then
-            sudo mkdir -p /usr/local/bin
-            sudo ln -sf "$LINKER" /usr/local/bin/ld64.lld
-            sudo ln -sf "$LINKER" /usr/local/bin/ld.lld
-            ls -l /usr/local/bin/ld64.lld /usr/local/bin/ld.lld
-            PATH="/usr/local/bin:$PATH"; export PATH; echo "/usr/local/bin" >> $GITHUB_PATH
-          fi
+          echo "/usr/local/bin" >> $GITHUB_PATH
+          export PATH="/usr/local/bin:$PATH:$LLD_BIN"
+          ls -l /usr/local/bin/ld.lld 2>/dev/null || echo "no ld.lld"
+          # 自检：clang 能否识别 lld
+          echo 'int main(){return 0;}' > /tmp/t.c
+          "$LLVM_BIN/clang" -target aarch64-linux-gnu -fuse-ld=lld -c /tmp/t.c -o /tmp/t.o && echo "clang+lld OK" || echo "clang+lld still broken"
 
           VDSO_MESON=deps/ish/vdso/arm64/meson.build
           if [ -f "$VDSO_MESON" ]; then
