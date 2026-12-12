@@ -57,21 +57,61 @@ jobs:
       - name: Build iSH
         run: |
           cd repo
-          # lld 不在 PATH 时 clang 认不出 -fuse-ld=lld，直接把 llvm/bin 放到最前
-          export PATH="$(brew --prefix llvm)/bin:$PATH"
-          echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH
-          which ld.lld && ld.lld --version | head -1
-          # build_ish.sh 的 vdso 步骤失败会以 exit 1 退出，这里把它隔离开
+          # 1) 让 clang 找到 lld：llvm/bin 放最前
+          LLVM_BIN="$(brew --prefix llvm)/bin"
+          echo "$LLVM_BIN" >> $GITHUB_PATH
+          export PATH="$LLVM_BIN:$PATH"
+          command -v ld.lld && ld.lld --version | head -1
+
+          # 2) vdso 的 meson.build 里写死 -fuse-ld=lld，改成绝对路径
+          VDSO_MESON=deps/ish/vdso/arm64/meson.build
+          if [ -f "$VDSO_MESON" ]; then
+            perl -0pi -e "s/'-fuse-ld=lld'/'-fuse-ld=$LLVM_BIN/ld.lld'/g" "$VDSO_MESON"
+            grep -n fuse-ld "$VDSO_MESON" || true
+          fi
+
+          # 3) 跑官方脚本；它把 ninja 默认目标设成 all，vdso 失败即整体失败
           set +e
-          ./deps/build_ish.sh
-          RC=$?
+          ./deps/build_ish.sh 2>&1 | tee /tmp/ish-build.log
+          RC=${PIPESTATUS[0]}
           set -e
-          # 检查三个核心静态库是否产出（vdso 不是必需）
-          ls -l deps/libs/ 2>/dev/null || true
+          echo "build_ish.sh rc=$RC"
+
+          # 4) 万一还是失败，直接手动补编三个核心库
+          OUT=deps/libs
+          if [ ! -f "$OUT/libish.a" ] || [ ! -f "$OUT/libish_emu.a" ] || [ ! -f "$OUT/libfakefs.a" ]; then
+            echo "=== 手动编译 iSH 核心库 ==="
+            BUILD=deps/ish/build-ios
+            ninja -C "$BUILD" libish.a libish_emu.a libfakefs.a
+            mkdir -p "$OUT"
+            for f in libish.a libish_emu.a libfakefs.a; do
+              found=$(find "$BUILD" -name "$f" | head -1)
+              [ -n "$found" ] && cp "$found" "$OUT/$f" && echo "copied $f"
+            done
+            # 头文件和资源
+            mkdir -p deps/include
+            cp -R deps/ish/*.h deps/include/ 2>/dev/null || true
+            [ -d deps/ish/fs ] && mkdir -p deps/include/ish && cp -R deps/ish/fs/*.h deps/include/ish/ 2>/dev/null || true
+            [ -d deps/ish/kernel ] && cp -R deps/ish/kernel/*.h deps/include/ish/ 2>/dev/null || true
+          fi
+
+          # 5) 逐个核对，用 POSIX 写法避免变量名歧义
           for lib in libish.a libish_emu.a libfakefs.a; do
-            [ -f "deps/libs/$lib" ] || { echo "缺少 $lib，构建失败"; exit 1; }
+            if [ ! -f "deps/libs/$lib" ]; then echo "MISSING: $lib"; exit 1; fi
+            echo "OK: $lib"
           done
-          echo "iSH 核心库构建成功（rc=$RC）"
+          echo "=== iSH 核心库就绪 ==="
+
+      - name: Ensure deps layout
+        run: |
+          cd repo
+          mkdir -p deps/libs deps/include deps/include/ish deps/resources deps/frameworks
+          if [ ! -d deps/include/ish ] || [ -z "$(ls -A deps/include/ish 2>/dev/null)" ]; then
+            cp -R deps/ish/fs/*.h deps/include/ish/ 2>/dev/null || true
+            cp -R deps/ish/kernel/*.h deps/include/ish/ 2>/dev/null || true
+            cp -R deps/ish/*.h deps/include/ 2>/dev/null || true
+          fi
+          ls deps/libs deps/include | head -20
 
       - name: Build Alpine rootfs
         run: |
