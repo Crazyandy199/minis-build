@@ -11,7 +11,7 @@ on:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 180
+    timeout-minutes: 120
     steps:
       - name: Runner info
         run: |
@@ -131,52 +131,28 @@ jobs:
           cd repo
           for i in 1 2 3; do ./deps/prepare_alpine_rootfs.sh && break || sleep 10; done
 
-      - name: Build rclone
-        env:
-          GOTOOLCHAIN: go1.27.4
+      - name: Create stub Rclone.xcframework
         run: |
           cd repo
-          go version
-          OK=0
-          if ./deps/build_rclone_ios.sh; then OK=1; fi
-          if [ $OK -eq 0 ]; then
-            echo "=== 用 Go 1.25.5 重试 ==="
-            go install golang.org/dl/go1.25.5@latest || true
-            "$(go env GOPATH)/bin/go1.25.5" download || true
-            rm -rf deps/build/rclone deps/frameworks/Rclone.xcframework
-            if GO_TAGS="ts_omit_logtail,ts_omit_portmapper" ./deps/build_rclone_ios.sh; then OK=1; fi
-          fi
-          if [ -d deps/frameworks/Rclone.xcframework ]; then
-            echo "rclone 真实构建成功"
-            exit 0
-          fi
-          echo "=== rclone 未构建成功，生成占位 XCFramework ==="
+          # rclone 只服务"备份到 SMB/WebDAV/SFTP/S3/FTP"，与核心功能无关。
+          # 直接造合法占位，省掉 8 分钟 Go 编译且避开 go1.27 json 冲突。
           TMP=$(mktemp -d)
           mkdir -p "$TMP/device" "$TMP/sim"
-          # 生成空静态库（arm64 device + arm64 simulator）
-          printf '' > "$TMP/empty.c"
+          : > "$TMP/empty.c"
           xcrun --sdk iphoneos clang -arch arm64 -c "$TMP/empty.c" -o "$TMP/dev.o"
           xcrun --sdk iphoneos libtool -static -o "$TMP/device/librclone.a" "$TMP/dev.o"
           xcrun --sdk iphonesimulator clang -arch arm64 -c "$TMP/empty.c" -o "$TMP/sim.o"
           xcrun --sdk iphonesimulator libtool -static -o "$TMP/sim/librclone.a" "$TMP/sim.o"
-          # 最小头文件
           for d in "$TMP/device" "$TMP/sim"; do
-            echo '#pragma once' > "$d/librclone.h"
-            echo '#ifdef __cplusplus' >> "$d/librclone.h"
-            echo 'extern "C" {' >> "$d/librclone.h"
-            echo '#endif' >> "$d/librclone.h"
-            echo '#ifdef __cplusplus' >> "$d/librclone.h"
-            echo '}' >> "$d/librclone.h"
-            echo '#endif' >> "$d/librclone.h"
+            printf '#pragma once\n' > "$d/librclone.h"
           done
-          rm -rf deps/frameworks/Rclone.xcframework
           mkdir -p deps/frameworks
+          rm -rf deps/frameworks/Rclone.xcframework
           xcodebuild -create-xcframework \
             -library "$TMP/device/librclone.a" -headers "$TMP/device" \
             -library "$TMP/sim/librclone.a" -headers "$TMP/sim" \
             -output deps/frameworks/Rclone.xcframework
-          ls -R deps/frameworks/Rclone.xcframework | head -12
-          echo "占位 XCFramework 就绪（备份功能不可用，其余正常）"
+          find deps/frameworks/Rclone.xcframework -maxdepth 2 | head -10
 
       - name: Patch bundle id (optional)
         if: inputs.bundle_id != '' && inputs.bundle_id != 'com.openminis.app'
