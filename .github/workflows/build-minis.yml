@@ -57,48 +57,61 @@ jobs:
       - name: Build iSH
         run: |
           cd repo
-          # 1) 让 clang 找到 lld：llvm/bin 放最前
           LLVM_BIN="$(brew --prefix llvm)/bin"
           echo "$LLVM_BIN" >> $GITHUB_PATH
           export PATH="$LLVM_BIN:$PATH"
-          command -v ld.lld && ld.lld --version | head -1
+          ls -1 "$LLVM_BIN" | grep -E '^(ld|lld)' || true
 
-          # 2) vdso 的 meson.build 里写死 -fuse-ld=lld，改成绝对路径
+          # ===== 关键：macOS clang 的 -fuse-ld=lld 走的是内部查找表，
+          # 只认 Apple 自带 ld / ld64.lld / ld.lld 这几个名字，不认任意外部路径。
+          # 绕法：把 ld64.lld 放到 /usr/local/bin/lld，clang 直接按名字找到。
+          # 先确认 llvm 里到底有哪些: 
+          ls -1 "$LLVM_BIN" | grep -Ei 'ld|lld' | head -20
+
+          LINKER=""
+          for cand in ld64.lld ld.lld lld; do
+            [ -x "$LLVM_BIN/$cand" ] && LINKER="$LLVM_BIN/$cand" && break
+          done
+          echo "LINKER = $LINKER"
+          if [ -n "$LINKER" ]; then
+            sudo mkdir -p /usr/local/bin
+            sudo ln -sf "$LINKER" /usr/local/bin/ld64.lld
+            sudo ln -sf "$LINKER" /usr/local/bin/ld.lld
+            ls -l /usr/local/bin/ld64.lld /usr/local/bin/ld.lld
+            PATH="/usr/local/bin:$PATH"; export PATH; echo "/usr/local/bin" >> $GITHUB_PATH
+          fi
+
           VDSO_MESON=deps/ish/vdso/arm64/meson.build
           if [ -f "$VDSO_MESON" ]; then
-            sed -i.bak "s|-fuse-ld=lld|-fuse-ld=${LLVM_BIN}/ld.lld|g" "$VDSO_MESON"
+            sed -i.bak "s|-fuse-ld=[^']*|-fuse-ld=lld|g" "$VDSO_MESON"
             grep -n fuse-ld "$VDSO_MESON" || true
           fi
 
-          # 3) 跑官方脚本；它把 ninja 默认目标设成 all，vdso 失败即整体失败
           set +e
           ./deps/build_ish.sh 2>&1 | tee /tmp/ish-build.log
           RC=${PIPESTATUS[0]}
           set -e
           echo "build_ish.sh rc=$RC"
 
-          # 4) 万一还是失败，直接手动补编三个核心库
           OUT=deps/libs
-          if [ ! -f "$OUT/libish.a" ] || [ ! -f "$OUT/libish_emu.a" ] || [ ! -f "$OUT/libfakefs.a" ]; then
-            echo "=== 手动编译 iSH 核心库 ==="
+          for f in libish.a libish_emu.a libfakefs.a; do
+            [ -f "$OUT/$f" ] && echo "OK $f" || echo "MISS $f"
+          done
+
+          # 缺哪个就手动补
+          if [ ! -f "$OUT/libish.a" ] || [ ! -f "$OUT/libfakefs.a" ]; then
+            echo "=== 手动补编 ==="
             BUILD=deps/ish/build-ios
-            ninja -C "$BUILD" libish.a libish_emu.a libfakefs.a
+            ninja -C "$BUILD" -k 0 libish.a libish_emu.a libfakefs.a 2>&1 | tail -30
             mkdir -p "$OUT"
             for f in libish.a libish_emu.a libfakefs.a; do
-              found=$(find "$BUILD" -name "$f" | head -1)
-              [ -n "$found" ] && cp "$found" "$OUT/$f" && echo "copied $f"
+              p=$(find "$BUILD" -name "$f" -type f | head -1)
+              [ -n "$p" ] && cp "$p" "$OUT/$f" && echo "copied $f"
             done
-            # 头文件和资源
-            mkdir -p deps/include
-            cp -R deps/ish/*.h deps/include/ 2>/dev/null || true
-            [ -d deps/ish/fs ] && mkdir -p deps/include/ish && cp -R deps/ish/fs/*.h deps/include/ish/ 2>/dev/null || true
-            [ -d deps/ish/kernel ] && cp -R deps/ish/kernel/*.h deps/include/ish/ 2>/dev/null || true
           fi
 
-          # 5) 逐个核对，用 POSIX 写法避免变量名歧义
-          for lib in libish.a libish_emu.a libfakefs.a; do
-            if [ ! -f "deps/libs/$lib" ]; then echo "MISSING: $lib"; exit 1; fi
-            echo "OK: $lib"
+          for f in libish.a libish_emu.a libfakefs.a; do
+            [ -f "deps/libs/$f" ] || { echo "FATAL missing $f"; exit 1; }
           done
           echo "=== iSH 核心库就绪 ==="
 
