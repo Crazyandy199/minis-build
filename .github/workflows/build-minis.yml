@@ -21,15 +21,25 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install ninja llvm libarchive pkg-config go
-          pip3 install --quiet meson
+          brew install ninja llvm libarchive pkg-config go meson pipx
+          pipx install meson || true
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
           xcodebuild -downloadComponent MetalToolchain || echo "metal toolchain skipped"
+          # libarchive is keg-only
+          echo "LDFLAGS=-L$(brew --prefix libarchive)/lib" >> $GITHUB_ENV
+          echo "CPPFLAGS=-I$(brew --prefix libarchive)/include" >> $GITHUB_ENV
+          echo "PKG_CONFIG_PATH=$(brew --prefix libarchive)/lib/pkgconfig" >> $GITHUB_ENV
+          which meson || brew list meson || true
 
       - name: Clone OpenMinis
         run: |
-          git clone --recurse-submodules --depth 1 \
-            https://github.com/OpenMinis/OpenMinis.git repo
-          cd repo && git submodule status | head -10
+          for i in 1 2 3; do
+            git clone --recurse-submodules --depth 1 https://github.com/OpenMinis/OpenMinis.git repo && break
+            rm -rf repo; sleep 10
+          done
+          cd repo
+          git submodule update --init --recursive --depth 1
+          git submodule status | head -10
 
       - name: Provider config
         run: |
@@ -47,7 +57,9 @@ jobs:
         run: cd repo && ./deps/build_ish.sh
 
       - name: Build Alpine rootfs
-        run: cd repo && ./deps/prepare_alpine_rootfs.sh
+        run: |
+          cd repo
+          for i in 1 2 3; do ./deps/prepare_alpine_rootfs.sh && break || sleep 10; done
 
       - name: Build rclone
         run: cd repo && ./deps/build_rclone_ios.sh
