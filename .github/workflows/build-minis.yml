@@ -1,0 +1,116 @@
+name: Build Minis iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Bundle ID（留空用 com.openminis.app）"
+        required: false
+        default: "com.openminis.app"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - name: Runner info
+        run: |
+          sw_vers
+          xcodebuild -version
+          df -h /
+
+      - name: Install dependencies
+        run: |
+          brew install ninja llvm libarchive pkg-config go
+          pip3 install --quiet meson
+          xcodebuild -downloadComponent MetalToolchain || echo "metal toolchain skipped"
+
+      - name: Clone OpenMinis
+        run: |
+          git clone --recurse-submodules --depth 1 \
+            https://github.com/OpenMinis/OpenMinis.git repo
+          cd repo && git submodule status | head -10
+
+      - name: Provider config
+        run: |
+          cd repo
+          cp src/ios/Configs/ProviderCustomization.xcconfig.example \
+             src/ios/Configs/ProviderCustomization.xcconfig
+
+      - name: Build LAME
+        run: cd repo && ./deps/build_lame.sh
+
+      - name: Build FFmpeg
+        run: cd repo && ./deps/build_ffmpeg.sh
+
+      - name: Build iSH
+        run: cd repo && ./deps/build_ish.sh
+
+      - name: Build Alpine rootfs
+        run: cd repo && ./deps/prepare_alpine_rootfs.sh
+
+      - name: Build rclone
+        run: cd repo && ./deps/build_rclone_ios.sh
+
+      - name: Patch bundle id (optional)
+        if: inputs.bundle_id != '' && inputs.bundle_id != 'com.openminis.app'
+        env:
+          BID: ${{ inputs.bundle_id }}
+        run: |
+          cd repo
+          python3 - <<'PY'
+          import os
+          bid = os.environ["BID"]
+          p = "src/ios/Minis.xcodeproj/project.pbxproj"
+          s = open(p).read()
+          # 所有 openminis bundle id 统一换前缀后插入，保持后缀（share/widget/fileprovider）
+          import re
+          ids = set(re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = (com\.openminis[A-Za-z0-9._]*);', s))
+          for old in sorted(ids):
+              suffix = old[len("com.openminis"):]
+              new = bid + suffix
+              s = s.replace(old, new)
+              print(old, "->", new)
+          open(p, "w").write(s)
+          PY
+
+      - name: Archive
+        run: |
+          cd repo
+          mkdir -p "$RUNNER_TEMP/out"
+          xcodebuild -project src/ios/Minis.xcodeproj -scheme Minis \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/out/Minis.xcarchive" \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            ENABLE_BITCODE=NO \
+            archive 2>&1 | tail -50
+
+      - name: Package ipa
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          APP="$OUT/Minis.xcarchive/Products/Applications/Minis.app"
+          [ -d "$APP" ] || { echo "构建失败，产物目录："; ls -R "$OUT/Minis.xcarchive/Products" 2>/dev/null | head -40; exit 1; }
+          mkdir -p "$OUT/Payload"
+          cp -R "$APP" "$OUT/Payload/Minis.app"
+          rm -rf "$OUT/Payload/Minis.app/_CodeSignature"
+          cd "$OUT" && zip -qry Minis.ipa Payload
+          ls -lh Minis.ipa
+          unzip -l Minis.ipa | head -15
+
+      - name: Upload ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minis-ipa
+          path: ${{ runner.temp }}/out/Minis.ipa
+          retention-days: 90
+
+      - name: Upload build output on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            ${{ runner.temp }}/out
+            repo/**/*.log
+          retention-days: 7
