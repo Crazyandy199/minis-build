@@ -24,7 +24,8 @@ jobs:
           brew install ninja llvm libarchive pkg-config go meson pipx
           pipx install meson || true
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          xcodebuild -downloadComponent MetalToolchain || echo "metal toolchain skipped"
+          # Xcode 16.4 不认 downloadComponent，用 xcrun 检查 Metal 即可
+          xcrun -sdk iphoneos metal --version || true
           # libarchive is keg-only
           echo "LDFLAGS=-L$(brew --prefix libarchive)/lib" >> $GITHUB_ENV
           echo "CPPFLAGS=-I$(brew --prefix libarchive)/include" >> $GITHUB_ENV
@@ -54,7 +55,15 @@ jobs:
         run: cd repo && ./deps/build_ffmpeg.sh
 
       - name: Build iSH
-        run: cd repo && ./deps/build_ish.sh
+        run: |
+          cd repo
+          # 修 vdso: brew llvm 的 lld 需要显式路径
+          LLD=$(brew --prefix llvm)/bin/ld64.lld
+          [ -x "$LLD" ] || LLD=$(brew --prefix llvm)/bin/ld.lld
+          echo "using LLD=$LLD"
+          sed -i '' "s|'-fuse-ld=lld'|'-fuse-ld=$LLD'|" deps/ish/vdso/arm64/meson.build || true
+          grep -n fuse-ld deps/ish/vdso/arm64/meson.build || true
+          ./deps/build_ish.sh
 
       - name: Build Alpine rootfs
         run: |
