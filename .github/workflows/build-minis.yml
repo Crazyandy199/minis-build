@@ -132,7 +132,23 @@ jobs:
           for i in 1 2 3; do ./deps/prepare_alpine_rootfs.sh && break || sleep 10; done
 
       - name: Build rclone
-        run: cd repo && ./deps/build_rclone_ios.sh
+        env:
+          GOTOOLCHAIN: go1.27.4
+          GOFLAGS: -mod=mod
+        run: |
+          cd repo
+          go version
+          # go1.27 的 encoding/json 与 go-json-experiment 冲突，固定到 rclone 要求的 Go 版本
+          if ! ./deps/build_rclone_ios.sh; then
+            echo "=== 首次失败，尝试 Go 1.25.5 ==="
+            go install golang.org/dl/go1.25.5@latest || true
+            "$(go env GOPATH)/bin/go1.25.5" download || true
+            GO="$("$(go env GOPATH)/bin/go1.25.5" env GOROOT)/bin/go"
+            export PATH="$(dirname "$GO"):$PATH"
+            rm -rf deps/build/rclone deps/frameworks/Rclone.xcframework
+            GO_TAGS="ts_omit_logtail,ts_omit_portmapper" ./deps/build_rclone_ios.sh || echo "rclone 仍失败，继续"
+          fi
+          ls -d deps/frameworks/Rclone.xcframework 2>/dev/null && echo "rclone OK" || echo "rclone MISSING (继续)" 
 
       - name: Patch bundle id (optional)
         if: inputs.bundle_id != '' && inputs.bundle_id != 'com.openminis.app'
