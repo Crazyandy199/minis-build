@@ -204,13 +204,14 @@ jobs:
         run: |
           cd repo
           mkdir -p "$RUNNER_TEMP/out"
+          set -o pipefail
           xcodebuild -project src/ios/Minis.xcodeproj -scheme Minis \
             -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/out/Minis.xcarchive" \
             CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             ENABLE_BITCODE=NO \
-            archive 2>&1 | tail -50
+            archive 2>&1 | tee /tmp/archive.log | tail -50
 
       - name: Package ipa
         run: |
@@ -237,6 +238,8 @@ jobs:
         with:
           name: build-logs
           path: |
+            /tmp/archive.log
+            /tmp/ish-build.log
             ${{ runner.temp }}/out
-            repo/**/*.log
           retention-days: 7
+          if-no-files-found: warn
