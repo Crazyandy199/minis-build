@@ -148,7 +148,7 @@ jobs:
 
       - name: Build rclone (real, provides Tailscale+Netfs exports)
         env:
-          GOTOOLCHAIN: go1.27.4
+          GOTOOLCHAIN: local
         run: |
           cd repo
           go version
@@ -162,6 +162,8 @@ jobs:
           "$(go env GOPATH)/bin/go1.25.5" download || true
           rm -rf deps/build/rclone deps/frameworks/Rclone.xcframework
           export PATH="$("$(go env GOPATH)/bin/go1.25.5" env GOROOT)/bin:$PATH"
+          export GOTOOLCHAIN=local
+          hash -r
           go version
           GO_TAGS="ts_omit_logtail,ts_omit_portmapper" ./deps/build_rclone_ios.sh
           ls -d deps/frameworks/Rclone.xcframework && echo "rclone OK"
