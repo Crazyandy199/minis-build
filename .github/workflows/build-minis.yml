@@ -243,50 +243,30 @@ jobs:
           open(p, "w").write(s)
           PY
 
-      - name: Stub iOS27-only APIs (fallback when Xcode 27 unavailable)
+      - name: Stub iOS27-only APIs
         run: |
           cd repo
-          # Minis 用了 iOS 27 SDK 的 API。GitHub macos-26 只有 iPhoneOS26.5 SDK，
-          # 这里把依赖 iOS27 的 4 个文件降级为空实现，其余功能不变。
-          python3 - <<'PYEOF'
-                    import os
-
-                    FILES = {
-                      "src/ios/Views/ContentView/Support/ToolbarVisibilityPriority.swift":
-                        "import SwiftUI\n"
-                        "enum MinisToolbarPriority { case low, standard, high, highest }\n"
-                        "extension ToolbarContent {\n"
-                        "    @ToolbarContentBuilder\n"
-                        "    func minisVisibilityPriority(_ p: MinisToolbarPriority) -> some ToolbarContent { self }\n"
-                        "}\n",
-                      "src/ios/Views/ContentView/Support/FoldAvoidance.swift":
-                        "import SwiftUI\n"
-                        "struct FoldAvoidance: ViewModifier {\n"
-                        "    var maxShift: CGFloat = 96\n"
-                        "    func body(content: Content) -> some View { content }\n"
-                        "}\n",
-                      "src/ios/Views/ContentView/Support/VerticalBarProbe.swift":
-                        "import SwiftUI\nstruct VerticalBarProbe: View { var body: some View { EmptyView() } }\n",
-                    }
-
-                    for path, stub in FILES.items():
-                        if not os.path.exists(path):
-                            print("skip missing", path); continue
-                        src = open(path).read()
-                        if "MINIS_NO_IOS27" in src:
-                            print("already", path); continue
-                        open(path, "w").write("#if !MINIS_NO_IOS27\n" + src + "\n#else\n" + stub + "\n#endif\n")
-                        print("wrapped", path)
-          PYEOF
-          # ChatToolbarHost 里直接调用 visibilityPriority / verticalBarEdge 的行加保护
-          F=src/ios/Views/Chat/AIChatView/Toolbar/ChatToolbarHost.swift
-          if [ -f "$F" ] && ! grep -q 'MINIS_NO_IOS27' "$F"; then
-            echo "== 用 sed 给 iOS27 专用行加保护 =="
-            sed -i.bak 's|^\(.*visibilityPriority.*\)$|#if !MINIS_NO_IOS27\n\1\n#endif|' "$F"
-            sed -i.bak 's|^\(.*verticalBarEdge.*\)$|#if !MINIS_NO_IOS27\n\1\n#endif|' "$F"
-            echo "done"
-          fi
-
+          : > /tmp/stub.b64
+          echo 'aW1wb3J0IG9zLCBzeXMKClJPT1QgPSBzeXMuYXJndlsxXSBpZiBsZW4oc3lzLmFyZ3YpID4gMSBlbHNlICJyZXBvIgpvcy5jaGRpcihST09UKQoKRklMRVMg' >> /tmp/stub.b64
+          echo 'PSB7CiJzcmMvaW9zL1ZpZXdzL0NvbnRlbnRWaWV3L1N1cHBvcnQvVG9vbGJhclZpc2liaWxpdHlQcmlvcml0eS5zd2lmdCI6ICgKImltcG9ydCBTd2lmdFVJ' >> /tmp/stub.b64
+          echo 'XG4iCiJlbnVtIE1pbmlzVG9vbGJhclByaW9yaXR5IHsgY2FzZSBsb3csIHN0YW5kYXJkLCBoaWdoLCBoaWdoZXN0IH1cbiIKImV4dGVuc2lvbiBUb29sYmFy' >> /tmp/stub.b64
+          echo 'Q29udGVudCB7XG4iCiIgICAgZnVuYyBtaW5pc1Zpc2liaWxpdHlQcmlvcml0eShfIHA6IE1pbmlzVG9vbGJhclByaW9yaXR5KSAtPiBzb21lIFRvb2xiYXJD' >> /tmp/stub.b64
+          echo 'b250ZW50IHsgc2VsZiB9XG4iCiJ9XG4iKSwKInNyYy9pb3MvVmlld3MvQ29udGVudFZpZXcvU3VwcG9ydC9Gb2xkQXZvaWRhbmNlLnN3aWZ0IjogKAoiaW1w' >> /tmp/stub.b64
+          echo 'b3J0IFN3aWZ0VUlcbiIKInN0cnVjdCBGb2xkQXZvaWRhbmNlOiBWaWV3TW9kaWZpZXIge1xuIgoiICAgIHZhciBtYXhTaGlmdDogQ0dGbG9hdCA9IDk2XG4i' >> /tmp/stub.b64
+          echo 'CiIgICAgZnVuYyBib2R5KGNvbnRlbnQ6IENvbnRlbnQpIC0+IHNvbWUgVmlldyB7IGNvbnRlbnQgfVxuIgoifVxuIiksCiJzcmMvaW9zL1ZpZXdzL0NvbnRl' >> /tmp/stub.b64
+          echo 'bnRWaWV3L1N1cHBvcnQvVmVydGljYWxCYXJQcm9iZS5zd2lmdCI6ICgKImltcG9ydCBTd2lmdFVJXG5zdHJ1Y3QgVmVydGljYWxCYXJQcm9iZTogVmlldyB7' >> /tmp/stub.b64
+          echo 'IHZhciBib2R5OiBzb21lIFZpZXcgeyBFbXB0eVZpZXcoKSB9IH1cbiIpLAp9Cgpmb3IgcGF0aCwgc3R1YiBpbiBGSUxFUy5pdGVtcygpOgogICAgaWYgbm90' >> /tmp/stub.b64
+          echo 'IG9zLnBhdGguZXhpc3RzKHBhdGgpOgogICAgICAgIHByaW50KCJza2lwIiwgcGF0aCk7IGNvbnRpbnVlCiAgICBzcmMgPSBvcGVuKHBhdGgpLnJlYWQoKQog' >> /tmp/stub.b64
+          echo 'ICAgaWYgIk1JTklTX05PX0lPUzI3IiBpbiBzcmM6CiAgICAgICAgcHJpbnQoImFscmVhZHkiLCBwYXRoKTsgY29udGludWUKICAgIG9wZW4ocGF0aCwgInci' >> /tmp/stub.b64
+          echo 'KS53cml0ZSgiI2lmICFNSU5JU19OT19JT1MyN1xuIiArIHNyYyArICJcbiNlbHNlXG4iICsgc3R1YiArICJcbiNlbmRpZlxuIikKICAgIHByaW50KCJ3cmFw' >> /tmp/stub.b64
+          echo 'cGVkIiwgcGF0aCkKCkYgPSAic3JjL2lvcy9WaWV3cy9DaGF0L0FJQ2hhdFZpZXcvVG9vbGJhci9DaGF0VG9vbGJhckhvc3Quc3dpZnQiCmlmIG9zLnBhdGgu' >> /tmp/stub.b64
+          echo 'ZXhpc3RzKEYpOgogICAgc3JjID0gb3BlbihGKS5yZWFkKCkKICAgIGlmICJNSU5JU19OT19JT1MyNyIgbm90IGluIHNyYzoKICAgICAgICBvdXQgPSBbXQog' >> /tmp/stub.b64
+          echo 'ICAgICAgIGZvciBsbiBpbiBzcmMuc3BsaXQoIlxuIik6CiAgICAgICAgICAgIGlmICgidmlzaWJpbGl0eVByaW9yaXR5IiBpbiBsbiBvciAidmVydGljYWxC' >> /tmp/stub.b64
+          echo 'YXJFZGdlIiBpbiBsbgogICAgICAgICAgICAgICAgb3IgInN5c3RlbVRyYWl0c0FmZmVjdGluZ1ZlcnRpY2FsQmFyRWRnZSIgaW4gbG4pOgogICAgICAgICAg' >> /tmp/stub.b64
+          echo 'ICAgICAgb3V0ICs9IFsiI2lmICFNSU5JU19OT19JT1MyNyIsIGxuLCAiI2VuZGlmIl0KICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIG91dC5h' >> /tmp/stub.b64
+          echo 'cHBlbmQobG4pCiAgICAgICAgb3BlbihGLCAidyIpLndyaXRlKCJcbiIuam9pbihvdXQpKQogICAgICAgIHByaW50KCJwYXRjaGVkIiwgRik=' >> /tmp/stub.b64
+          base64 -d /tmp/stub.b64 > /tmp/stub.py
+          python3 /tmp/stub.py .
       - name: Archive
         run: |
           cd repo
