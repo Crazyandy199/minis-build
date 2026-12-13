@@ -243,6 +243,50 @@ jobs:
           open(p, "w").write(s)
           PY
 
+      - name: Stub iOS27-only APIs (fallback when Xcode 27 unavailable)
+        run: |
+          cd repo
+          # Minis 用了 iOS 27 SDK 的 API。GitHub macos-26 只有 iPhoneOS26.5 SDK，
+          # 这里把依赖 iOS27 的 4 个文件降级为空实现，其余功能不变。
+          python3 - <<'PYEOF'
+                    import os
+
+                    FILES = {
+                      "src/ios/Views/ContentView/Support/ToolbarVisibilityPriority.swift":
+                        "import SwiftUI\n"
+                        "enum MinisToolbarPriority { case low, standard, high, highest }\n"
+                        "extension ToolbarContent {\n"
+                        "    @ToolbarContentBuilder\n"
+                        "    func minisVisibilityPriority(_ p: MinisToolbarPriority) -> some ToolbarContent { self }\n"
+                        "}\n",
+                      "src/ios/Views/ContentView/Support/FoldAvoidance.swift":
+                        "import SwiftUI\n"
+                        "struct FoldAvoidance: ViewModifier {\n"
+                        "    var maxShift: CGFloat = 96\n"
+                        "    func body(content: Content) -> some View { content }\n"
+                        "}\n",
+                      "src/ios/Views/ContentView/Support/VerticalBarProbe.swift":
+                        "import SwiftUI\nstruct VerticalBarProbe: View { var body: some View { EmptyView() } }\n",
+                    }
+
+                    for path, stub in FILES.items():
+                        if not os.path.exists(path):
+                            print("skip missing", path); continue
+                        src = open(path).read()
+                        if "MINIS_NO_IOS27" in src:
+                            print("already", path); continue
+                        open(path, "w").write("#if !MINIS_NO_IOS27\n" + src + "\n#else\n" + stub + "\n#endif\n")
+                        print("wrapped", path)
+          PYEOF
+          # ChatToolbarHost 里直接调用 visibilityPriority / verticalBarEdge 的行加保护
+          F=src/ios/Views/Chat/AIChatView/Toolbar/ChatToolbarHost.swift
+          if [ -f "$F" ] && ! grep -q 'MINIS_NO_IOS27' "$F"; then
+            echo "== 用 sed 给 iOS27 专用行加保护 =="
+            sed -i.bak 's|^\(.*visibilityPriority.*\)$|#if !MINIS_NO_IOS27\n\1\n#endif|' "$F"
+            sed -i.bak 's|^\(.*verticalBarEdge.*\)$|#if !MINIS_NO_IOS27\n\1\n#endif|' "$F"
+            echo "done"
+          fi
+
       - name: Archive
         run: |
           cd repo
@@ -254,6 +298,8 @@ jobs:
             -archivePath "$RUNNER_TEMP/out/Minis.xcarchive" \
             CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             ENABLE_BITCODE=NO \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) MINIS_NO_IOS27' \
+            OTHER_SWIFT_FLAGS='$(inherited) -DMINIS_NO_IOS27' \
             archive 2>&1 | tee /tmp/archive.log | tail -50
 
       - name: Package ipa
