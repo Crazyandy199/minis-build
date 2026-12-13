@@ -246,8 +246,8 @@ jobs:
       - name: Stub iOS27-only APIs
         run: |
           cd repo
-          rm -f /tmp/fix.b64
-          printf '%s' 'aW1wb3J0IG9zLCBzeXMsIHJlCgpST09UID0gc3lzLmFyZ3ZbMV0gaWYgbGVuKHN5cy5hcmd2KSA+IDEgZWxzZSAiLiIKb3MuY2hk' > /tmp/fix.b64
+          : > /tmp/fix.b64
+          printf '%s' 'aW1wb3J0IG9zLCBzeXMsIHJlCgpST09UID0gc3lzLmFyZ3ZbMV0gaWYgbGVuKHN5cy5hcmd2KSA+IDEgZWxzZSAiLiIKb3MuY2hk' >> /tmp/fix.b64
           printf '%s' 'aXIoUk9PVCkKCmRlZiByZWFkKHApOgogICAgcmV0dXJuIG9wZW4ocCkucmVhZCgpIGlmIG9zLnBhdGguZXhpc3RzKHApIGVsc2Ug' >> /tmp/fix.b64
           printf '%s' 'Tm9uZQoKZGVmIHdyaXRlKHAsIHMpOgogICAgZCA9IG9zLnBhdGguZGlybmFtZShwKQogICAgaWYgZDogb3MubWFrZWRpcnMoZCwg' >> /tmp/fix.b64
           printf '%s' 'ZXhpc3Rfb2s9VHJ1ZSkKICAgIG9wZW4ocCwgInciKS53cml0ZShzKQoKR0VOID0gIi8vIGF1dG8tZ2VuZXJhdGVkIHN0dWIgZm9y' >> /tmp/fix.b64
@@ -304,11 +304,51 @@ jobs:
           printf '%s' 'TmV3PSIgKyBTdHJpbmcoZGVzY3JpYmluZzogX24pICsgIiBtc2dzPSIgKyBTdHJpbmcoX20pKScpCiAgICBpZiBvbGQgaW4gczoK' >> /tmp/fix.b64
           printf '%s' 'ICAgICAgICBzID0gcy5yZXBsYWNlKG9sZCwgbmV3KQogICAgICAgIHdyaXRlKHAsIHMpCiAgICAgICAgcHJpbnQoInBhdGNoZWQi' >> /tmp/fix.b64
           printf '%s' 'LCBwLCAiKGxvbmcgZXhwcikiKQoKIyA3KSBVc2VyQXNrQmFubmVyVmlldyAvIENvbnRlbnRWaWV3IOmHjCBWZXJ0aWNhbEJhclBy' >> /tmp/fix.b64
-          printf '%s' 'b2JlKHVzZXNWZXJ0aWNhbEJhcjopIOS/neaMgeWOn+agt+WNs+WPr++8iOaIkeS7rOS/neeVmeS6huaOpeWPo++8iQpwcmludCgi' >> /tmp/fix.b64
-          printf '%s' 'ZG9uZSIpCg==' >> /tmp/fix.b64
+          printf '%s' 'b2JlKHVzZXNWZXJ0aWNhbEJhcjopIOS/neaMgeWOn+agt+WNs+WPr++8iOaIkeS7rOS/neeVmeS6huaOpeWPo++8iQoKIyA4KSBD' >> /tmp/fix.b64
+          printf '%s' 'aGF0VG9vbGJhckhvc3Quc3dpZnQg4oCUIOaJgOaciSB2aXNpYmlsaXR5UHJpb3JpdHkgLyB2ZXJ0aWNhbEJhckVkZ2Ug6KGM57qn' >> /tmp/fix.b64
+          printf '%s' '56aB55SoCnAgPSAic3JjL2lvcy9WaWV3cy9DaGF0L0FJQ2hhdFZpZXcvVG9vbGJhci9DaGF0VG9vbGJhckhvc3Quc3dpZnQiCnMg' >> /tmp/fix.b64
+          printf '%s' 'PSByZWFkKHApCmlmIHMgYW5kICJNSU5JU19OT19JT1MyN19LRUVQIiBub3QgaW4gczoKICAgIG91dCA9IFtdCiAgICBza2lwX2Js' >> /tmp/fix.b64
+          printf '%s' 'b2NrID0gMAogICAgZm9yIGxpbmUgaW4gcy5zcGxpdCgiXG4iKToKICAgICAgICBzdHJpcHBlZCA9IGxpbmUuc3RyaXAoKQogICAg' >> /tmp/fix.b64
+          printf '%s' 'ICAgIGlmIHN0cmlwcGVkLnN0YXJ0c3dpdGgoImlmICNhdmFpbGFibGUoaU9TIDI3LjAsICopIHsiKSBhbmQgKCJ2aXNpYmlsaXR5' >> /tmp/fix.b64
+          printf '%s' 'UHJpb3JpdHkiIGluIHMpOgogICAgICAgICAgICBvdXQuYXBwZW5kKGxpbmUucmVwbGFjZSgiaWYgI2F2YWlsYWJsZShpT1MgMjcu' >> /tmp/fix.b64
+          printf '%s' 'MCwgKikgeyIsICJpZiBmYWxzZSAmJiAjYXZhaWxhYmxlKGlPUyAyNy4wLCAqKSB7IikpCiAgICAgICAgZWxpZiBzdHJpcHBlZC5z' >> /tmp/fix.b64
+          printf '%s' 'dGFydHN3aXRoKCJpZiAjYXZhaWxhYmxlKGlPUyAyNy4xLCAqKSB7Iik6CiAgICAgICAgICAgIG91dC5hcHBlbmQobGluZS5yZXBs' >> /tmp/fix.b64
+          printf '%s' 'YWNlKCJpZiAjYXZhaWxhYmxlKGlPUyAyNy4xLCAqKSB7IiwgImlmIGZhbHNlICYmICNhdmFpbGFibGUoaU9TIDI3LjEsICopIHsi' >> /tmp/fix.b64
+          printf '%s' 'KSkKICAgICAgICBlbGlmICJpdGVtLnZpc2liaWxpdHlQcmlvcml0eSA9IC5oaWdoIiBpbiBsaW5lOgogICAgICAgICAgICBvdXQu' >> /tmp/fix.b64
+          printf '%s' 'YXBwZW5kKGxpbmUucmVwbGFjZSgiaWYgI2F2YWlsYWJsZShpT1MgMjcuMCwgKikgeyBpdGVtLnZpc2liaWxpdHlQcmlvcml0eSA9' >> /tmp/fix.b64
+          printf '%s' 'IC5oaWdoIH0iLCAiIikpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgb3V0LmFwcGVuZChsaW5lKQogICAgczIgPSAiXG4iLmpv' >> /tmp/fix.b64
+          printf '%s' 'aW4ob3V0KQogICAgIyDljZXooYzlvaLlvI/vvJppZiAjYXZhaWxhYmxlKGlPUyAyNy4wLCAqKSB7IGl0ZW0udmlzaWJpbGl0eVBy' >> /tmp/fix.b64
+          printf '%s' 'aW9yaXR5ID0gLmhpZ2ggfQogICAgczIgPSBzMi5yZXBsYWNlKCJpZiAjYXZhaWxhYmxlKGlPUyAyNy4wLCAqKSB7IGl0ZW0udmlz' >> /tmp/fix.b64
+          printf '%s' 'aWJpbGl0eVByaW9yaXR5ID0gLmhpZ2ggfSIsICIiKQogICAgIyDlpJrooYzlvaLlvI/ph4znmoTkuInooYzotYvlgLzvvJrnlKgg' >> /tmp/fix.b64
+          printf '%s' 'ZmFsc2Ug5p2h5Lu25oum5L2PCiAgICBzMiA9IHMyLnJlcGxhY2UoImlmICNhdmFpbGFibGUoaU9TIDI3LjAsICopIHtcbiAgICAg' >> /tmp/fix.b64
+          printf '%s' 'ICAgICAgICAgICBzZWFyY2hJdGVtLnZpc2liaWxpdHlQcmlvcml0eSA9IC5oaWdoIiwKICAgICAgICAgICAgICAgICAgICAiaWYg' >> /tmp/fix.b64
+          printf '%s' 'ZmFsc2Uge1xuICAgICAgICAgICAgICAgIHNlYXJjaEl0ZW0udmlzaWJpbGl0eVByaW9yaXR5ID0gLmhpZ2giKQogICAgIyB2ZXJ0' >> /tmp/fix.b64
+          printf '%s' 'aWNhbEJhckVkZ2UKICAgIHMyID0gczIucmVwbGFjZSgiaWYgI2F2YWlsYWJsZShpT1MgMjcuMSwgKikge1xuICAgICAgICAgICAg' >> /tmp/fix.b64
+          printf '%s' 'ICAgIHZlcnRpY2FsID0gdmlldy50cmFpdENvbGxlY3Rpb24udmVydGljYWxCYXJFZGdlICE9IC51bnNwZWNpZmllZFxuICAgICAg' >> /tmp/fix.b64
+          printf '%s' 'ICAgICAgfSIsCiAgICAgICAgICAgICAgICAgICAgImlmIGZhbHNlIHsgfSIpCiAgICAjIOagh+iusAogICAgczIgPSAiLy8gTUlO' >> /tmp/fix.b64
+          printf '%s' 'SVNfTk9fSU9TMjdfS0VFUFxuIiArIHMyCiAgICB3cml0ZShwLCBzMikKICAgIHByaW50KCJwYXRjaGVkIiwgcCwgIih2aXNpYmls' >> /tmp/fix.b64
+          printf '%s' 'aXR5UHJpb3JpdHkgbGluZXMpIikKCiMgOSkg5L+d6Zmp77ya5YaN5omr5LiA6YGN5omA5pyJIC5zd2lmdO+8jOS7u+S9leaui+eV' >> /tmp/fix.b64
+          printf '%s' 'meeahCB2aXNpYmlsaXR5UHJpb3JpdHkgLyB2ZXJ0aWNhbEJhckVkZ2Ug6KGM6YO95YyF6L+bICNpZiBmYWxzZQppbXBvcnQgZ2xv' >> /tmp/fix.b64
+          printf '%s' 'Ygpmb3IgZiBpbiBnbG9iLmdsb2IoInNyYy9pb3MvKiovKi5zd2lmdCIsIHJlY3Vyc2l2ZT1UcnVlKToKICAgIGlmIGYuZW5kc3dp' >> /tmp/fix.b64
+          printf '%s' 'dGgoIlRvb2xiYXJWaXNpYmlsaXR5UHJpb3JpdHkuc3dpZnQiKSBvciBmLmVuZHN3aXRoKCJWZXJ0aWNhbEJhclByb2JlLnN3aWZ0' >> /tmp/fix.b64
+          printf '%s' 'Iik6CiAgICAgICAgY29udGludWUKICAgIHNyYyA9IHJlYWQoZikgb3IgIiIKICAgIGlmICJ2aXNpYmlsaXR5UHJpb3JpdHkiIG5v' >> /tmp/fix.b64
+          printf '%s' 'dCBpbiBzcmMgYW5kICJ2ZXJ0aWNhbEJhckVkZ2UiIG5vdCBpbiBzcmMgYW5kICJyZXNlcnZlZFJlZ2lvbnMiIG5vdCBpbiBzcmM6' >> /tmp/fix.b64
+          printf '%s' 'CiAgICAgICAgY29udGludWUKICAgIG91dCA9IFtdCiAgICBmb3IgbGluZSBpbiBzcmMuc3BsaXQoIlxuIik6CiAgICAgICAgc3Qg' >> /tmp/fix.b64
+          printf '%s' 'PSBsaW5lLnN0cmlwKCkKICAgICAgICBpZiBzdC5zdGFydHN3aXRoKCIjaWYiKSBvciBzdC5zdGFydHN3aXRoKCIjZW5kaWYiKSBv' >> /tmp/fix.b64
+          printf '%s' 'ciBzdC5zdGFydHN3aXRoKCIjZWxzZSIpOgogICAgICAgICAgICBvdXQuYXBwZW5kKGxpbmUpOyBjb250aW51ZQogICAgICAgIGlm' >> /tmp/fix.b64
+          printf '%s' 'ICgidmlzaWJpbGl0eVByaW9yaXR5IiBpbiBsaW5lIG9yICJ2ZXJ0aWNhbEJhckVkZ2UiIGluIGxpbmUgb3IgInJlc2VydmVkUmVn' >> /tmp/fix.b64
+          printf '%s' 'aW9ucyIgaW4gbGluZSkgXAogICAgICAgICAgIGFuZCBub3Qgc3Quc3RhcnRzd2l0aCgiLy8iKSBhbmQgbm90IHN0LnN0YXJ0c3dp' >> /tmp/fix.b64
+          printf '%s' 'dGgoIioiKToKICAgICAgICAgICAgaW5kZW50ID0gbGluZVs6bGVuKGxpbmUpIC0gbGVuKGxpbmUubHN0cmlwKCkpXQogICAgICAg' >> /tmp/fix.b64
+          printf '%s' 'ICAgICBvdXQuYXBwZW5kKGluZGVudCArICIjaWYgIU1JTklTX05PX0lPUzI3IikKICAgICAgICAgICAgb3V0LmFwcGVuZChsaW5l' >> /tmp/fix.b64
+          printf '%s' 'KQogICAgICAgICAgICBvdXQuYXBwZW5kKGluZGVudCArICIjZWxzZSIpCiAgICAgICAgICAgIG91dC5hcHBlbmQoaW5kZW50ICsg' >> /tmp/fix.b64
+          printf '%s' 'Ii8qIGlPUzI3IEFQSSBkaXNhYmxlZCAqLyIpCiAgICAgICAgICAgIG91dC5hcHBlbmQoaW5kZW50ICsgIiNlbmRpZiIpCiAgICAg' >> /tmp/fix.b64
+          printf '%s' 'ICAgZWxzZToKICAgICAgICAgICAgb3V0LmFwcGVuZChsaW5lKQogICAgd3JpdGUoZiwgIlxuIi5qb2luKG91dCkpCiAgICBwcmlu' >> /tmp/fix.b64
+          printf '%s' 'dCgic3dlcHQiLCBmKQoKcHJpbnQoImRvbmUiKQo=' >> /tmp/fix.b64
           printf "\n" >> /tmp/fix.b64
-          python3 -c "import base64;open('/tmp/fix.py','wb').write(base64.b64decode(open('/tmp/fix.b64').read()))"
+          python3 -c "import base64;open('/tmp/fix.py','wb').write(base64.b64decode(open('/tmp/fix.b64').read().strip()))"
           python3 /tmp/fix.py .
+          echo '=== 残留检查 ==='
+          grep -rn 'visibilityPriority\|verticalBarEdge\|reservedRegions' src/ios --include=*.swift | grep -v '#if' | grep -v 'ToolbarVisibilityPriority.swift' | head -10 || echo 'clean'
       - name: Archive
         run: |
           cd repo
