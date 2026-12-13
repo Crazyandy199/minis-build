@@ -275,65 +275,63 @@ jobs:
           printf '%s' 'L1NoYXJlZENvbnRhaW5lclN0b3JlLnN3aWZ0IgpzID0gcmVhZChwKQppZiBzIGFuZCAiTUlOSVNfTk9fQVBQR1JPVVAiIG5vdCBp' >> /tmp/ag.b64
           printf '%s' 'biBzOgogICAgczIgPSBzLnJlcGxhY2UoCiAgICAgICAgIiAgICAgICAgICAgIC5jb250YWluZXJVUkwoZm9yU2VjdXJpdHlBcHBs' >> /tmp/ag.b64
           printf '%s' 'aWNhdGlvbkdyb3VwSWRlbnRpZmllcjogYXBwR3JvdXBJRCk/XG4gICAgICAgICAgICAuYXBwZW5kaW5nUGF0aENvbXBvbmVudChc' >> /tmp/ag.b64
-          printf '%s' 'IlNoYXJlRXh0ZW5zaW9uXCIsIGlzRGlyZWN0b3J5OiB0cnVlKSIsCiAgICAgICAgIiAgICAgICAgICAgIEFwcERpcmVjdG9yaWVz' >> /tmp/ag.b64
-          printf '%s' 'LmFwcEdyb3VwQ29udGFpbmVyKGFwcEdyb3VwSUQpP1xuICAgICAgICAgICAgLmFwcGVuZGluZ1BhdGhDb21wb25lbnQoXCJTaGFy' >> /tmp/ag.b64
-          printf '%s' 'ZUV4dGVuc2lvblwiLCBpc0RpcmVjdG9yeTogdHJ1ZSkiKQogICAgczIgPSBzMi5yZXBsYWNlKAogICAgICAgICIgICAgc3RhdGlj' >> /tmp/ag.b64
-          printf '%s' 'IHZhciBzaGFyZWREZWZhdWx0czogVXNlckRlZmF1bHRzPyB7XG4gICAgICAgIFVzZXJEZWZhdWx0cyhzdWl0ZU5hbWU6IGFwcEdy' >> /tmp/ag.b64
-          printf '%s' 'b3VwSUQpXG4gICAgfSIsCiAgICAgICAgIiAgICBzdGF0aWMgdmFyIHNoYXJlZERlZmF1bHRzOiBVc2VyRGVmYXVsdHM/IHtcbiAg' >> /tmp/ag.b64
-          printf '%s' 'ICAgICAgVXNlckRlZmF1bHRzKHN1aXRlTmFtZTogYXBwR3JvdXBJRCkgPz8gLnN0YW5kYXJkICAgLy8gTUlOSVNfTk9fQVBQR1JP' >> /tmp/ag.b64
-          printf '%s' 'VVBcbiAgICB9IikKICAgIGlmIHMyICE9IHM6CiAgICAgICAgd3JpdGUocCwgIi8vIE1JTklTX05PX0FQUEdST1VQXG4iICsgczIp' >> /tmp/ag.b64
+          printf '%s' 'IlNoYXJlRXh0ZW5zaW9uXCIsIGlzRGlyZWN0b3J5OiB0cnVlKSIsCiAgICAgICAgIiAgICAgICAgICAgIChGaWxlTWFuYWdlci5k' >> /tmp/ag.b64
+          printf '%s' 'ZWZhdWx0LmNvbnRhaW5lclVSTChmb3JTZWN1cml0eUFwcGxpY2F0aW9uR3JvdXBJZGVudGlmaWVyOiBhcHBHcm91cElEKSA/PyBG' >> /tmp/ag.b64
+          printf '%s' 'aWxlTWFuYWdlci5kZWZhdWx0LnVybHMoZm9yOiAuZG9jdW1lbnREaXJlY3RvcnksIGluOiAudXNlckRvbWFpbk1hc2spLmZpcnN0' >> /tmp/ag.b64
+          printf '%s' 'KT9cbiAgICAgICAgICAgIC5hcHBlbmRpbmdQYXRoQ29tcG9uZW50KFwiU2hhcmVFeHRlbnNpb25cIiwgaXNEaXJlY3Rvcnk6IHRy' >> /tmp/ag.b64
+          printf '%s' 'dWUpIikKICAgIHMyID0gczIucmVwbGFjZSgKICAgICAgICAiICAgIHN0YXRpYyB2YXIgc2hhcmVkRGVmYXVsdHM6IFVzZXJEZWZh' >> /tmp/ag.b64
+          printf '%s' 'dWx0cz8ge1xuICAgICAgICBVc2VyRGVmYXVsdHMoc3VpdGVOYW1lOiBhcHBHcm91cElEKVxuICAgIH0iLAogICAgICAgICIgICAg' >> /tmp/ag.b64
+          printf '%s' 'c3RhdGljIHZhciBzaGFyZWREZWZhdWx0czogVXNlckRlZmF1bHRzPyB7XG4gICAgICAgIFVzZXJEZWZhdWx0cyhzdWl0ZU5hbWU6' >> /tmp/ag.b64
+          printf '%s' 'IGFwcEdyb3VwSUQpID8/IC5zdGFuZGFyZCAgIC8vIE1JTklTX05PX0FQUEdST1VQXG4gICAgfSIpCiAgICBpZiBzMiAhPSBzOgog' >> /tmp/ag.b64
+          printf '%s' 'ICAgICAgIHdyaXRlKHAsICIvLyBNSU5JU19OT19BUFBHUk9VUFxuIiArIHMyKQogICAgICAgIGxvZy5hcHBlbmQoInBhdGNoZWQg' >> /tmp/ag.b64
+          printf '%s' 'IiArIHApCiAgICBlbHNlOgogICAgICAgIGxvZy5hcHBlbmQoIk1JU1MgcGF0dGVybiBpbiAiICsgcCkKCiMgPT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiMgMy4gQUlDaGF0Vmlld01vZGVsK1JlcXVl' >> /tmp/ag.b64
+          printf '%s' 'c3RCdWRnZXQg6YeM55qEIGAhYCDlvLrliLbop6PljIUg4oaSIOWuieWFqOm7mOiupAojID09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpwID0gInNyYy9pb3MvQWdlbnQvQ2hhdC9BSUNoYXRWaWV3TW9k' >> /tmp/ag.b64
+          printf '%s' 'ZWwrUmVxdWVzdEJ1ZGdldC5zd2lmdCIKcyA9IHJlYWQocCkKaWYgcyBhbmQgIk1JTklTX05PX0FQUEdST1VQIiBub3QgaW4gczoK' >> /tmp/ag.b64
+          printf '%s' 'ICAgIG4gPSBzLmNvdW50KCJBcHBEaXJlY3Rvcmllcy5hcHBHcm91cENvbnRhaW5lcihTaGFyZWRDb250YWluZXJTdG9yZS5hcHBH' >> /tmp/ag.b64
+          printf '%s' 'cm91cElEKSEiKQogICAgczIgPSBzLnJlcGxhY2UoCiAgICAgICAgIkFwcERpcmVjdG9yaWVzLmFwcEdyb3VwQ29udGFpbmVyKFNo' >> /tmp/ag.b64
+          printf '%s' 'YXJlZENvbnRhaW5lclN0b3JlLmFwcEdyb3VwSUQpISIsCiAgICAgICAgIihBcHBEaXJlY3Rvcmllcy5hcHBHcm91cENvbnRhaW5l' >> /tmp/ag.b64
+          printf '%s' 'cihTaGFyZWRDb250YWluZXJTdG9yZS5hcHBHcm91cElEKSA/PyBGaWxlTWFuYWdlci5kZWZhdWx0LnVybHMoZm9yOiAuZG9jdW1l' >> /tmp/ag.b64
+          printf '%s' 'bnREaXJlY3RvcnksIGluOiAudXNlckRvbWFpbk1hc2spWzBdKSAgIC8qIE1JTklTX05PX0FQUEdST1VQICovIikKICAgIHdyaXRl' >> /tmp/ag.b64
+          printf '%s' 'KHAsICIvLyBNSU5JU19OT19BUFBHUk9VUFxuIiArIHMyKQogICAgbG9nLmFwcGVuZCgicGF0Y2hlZCAlcyAoJWQgZm9yY2UtdW53' >> /tmp/ag.b64
+          printf '%s' 'cmFwcykiICUgKHAsIG4pKQoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT0KIyA0LiBNaW5pc0FwcC5zd2lmdCDph4wgbWlncmF0ZVNoYXJlZERpclRvQXBwR3JvdXAg55qEIGAhYAojID09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpwID0gInNyYy9pb3MvTWluaXNBcHAu' >> /tmp/ag.b64
+          printf '%s' 'c3dpZnQiCnMgPSByZWFkKHApCmlmIHMgYW5kICJNSU5JU19OT19BUFBHUk9VUCIgbm90IGluIHM6CiAgICBzMiA9IHMucmVwbGFj' >> /tmp/ag.b64
+          printf '%s' 'ZSgKICAgICAgICAnbGV0IGNvbnRhaW5lciA9IGZtLmNvbnRhaW5lclVSTChmb3JTZWN1cml0eUFwcGxpY2F0aW9uR3JvdXBJZGVu' >> /tmp/ag.b64
+          printf '%s' 'dGlmaWVyOiAiZ3JvdXAuY29tLm9wZW5taW5pcy5hcHAiKSEnLAogICAgICAgICdndWFyZCBsZXQgY29udGFpbmVyID0gZm0uY29u' >> /tmp/ag.b64
+          printf '%s' 'dGFpbmVyVVJMKGZvclNlY3VyaXR5QXBwbGljYXRpb25Hcm91cElkZW50aWZpZXI6ICJncm91cC5jb20ub3Blbm1pbmlzLmFwcCIp' >> /tmp/ag.b64
+          printf '%s' 'IGVsc2UgeyByZXR1cm4gfSAgLyogTUlOSVNfTk9fQVBQR1JPVVAgKi8nKQogICAgaWYgczIgIT0gczoKICAgICAgICB3cml0ZShw' >> /tmp/ag.b64
+          printf '%s' 'LCBzMikKICAgICAgICBsb2cuYXBwZW5kKCJwYXRjaGVkICIgKyBwKQoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIyA1LiDlhajku5Pmiavmj4/vvJrku7vkvZUgY29udGFpbmVyVVJMKC4uLikh' >> /tmp/ag.b64
+          printf '%s' 'ICDpg73opoHmlLnmiJAgZ3VhcmQKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT0KcGF0ID0gcmUuY29tcGlsZShyJ2NvbnRhaW5lclVSTFwoZm9yU2VjdXJpdHlBcHBsaWNhdGlvbkdyb3VwSWRlbnRp' >> /tmp/ag.b64
+          printf '%s' 'ZmllcjpccyooW14pXSspXCkhJykKZm9yIGYgaW4gZ2xvYi5nbG9iKCJzcmMvKiovKi5zd2lmdCIsIHJlY3Vyc2l2ZT1UcnVlKToK' >> /tmp/ag.b64
+          printf '%s' 'ICAgIGlmICIvVGVzdHMvIiBpbiBmOiBjb250aW51ZQogICAgcyA9IHJlYWQoZikKICAgIGlmIG5vdCBzOiBjb250aW51ZQogICAg' >> /tmp/ag.b64
+          printf '%s' 'aWYgcGF0LnNlYXJjaChzKToKICAgICAgICAjIOeyl+aatOabv+aNou+8muWKoOWFnOW6lQogICAgICAgIHMyID0gcGF0LnN1Yihs' >> /tmp/ag.b64
+          printf '%s' 'YW1iZGEgbTogIihGaWxlTWFuYWdlci5kZWZhdWx0LmNvbnRhaW5lclVSTChmb3JTZWN1cml0eUFwcGxpY2F0aW9uR3JvdXBJZGVu' >> /tmp/ag.b64
+          printf '%s' 'dGlmaWVyOiAlcykgPz8gRmlsZU1hbmFnZXIuZGVmYXVsdC51cmxzKGZvcjogLmRvY3VtZW50RGlyZWN0b3J5LCBpbjogLnVzZXJE' >> /tmp/ag.b64
+          printf '%s' 'b21haW5NYXNrKVswXSkiICUgbS5ncm91cCgxKSwgcykKICAgICAgICB3cml0ZShmLCAiLy8gTUlOSVNfTk9fQVBQR1JPVVBcbiIg' >> /tmp/ag.b64
+          printf '%s' 'KyBzMikKICAgICAgICBsb2cuYXBwZW5kKCJzd2VwdCAiICsgZikKCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09CiMgNi4gaVNIIOWGheaguO+8muW8uuWItuWFs+mXre+8iOWSjOS5i+WJjSBpcGEg' >> /tmp/ag.b64
+          printf '%s' 'cGF0Y2gg562J5Lu355qE5rqQ56CB57qn5YGa5rOV77yJCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
+          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09CnAgPSAic3JjL2lvcy9pU0gvSVNIS2VybmVsLm0iCnMgPSByZWFkKHApCmlmIHMgYW5kICJN' >> /tmp/ag.b64
+          printf '%s' 'SU5JU19OT19TSEVMTCIgbm90IGluIHM6CiAgICBvbGQgPSAiIiIrIChCT09MKWlzU2hlbGxSdW50aW1lRGlzYWJsZWRGb3JEaWFn' >> /tmp/ag.b64
+          printf '%s' 'bm9zdGljcyB7CiAgICBzdGF0aWMgQk9PTCBkaXNhYmxlZDsKICAgIHN0YXRpYyBkaXNwYXRjaF9vbmNlX3Qgb25jZTsKICAgIGRp' >> /tmp/ag.b64
+          printf '%s' 'c3BhdGNoX29uY2UoJm9uY2UsIF57CiAgICAgICAgZGlzYWJsZWQgPSBbTlNVc2VyRGVmYXVsdHMuc3RhbmRhcmRVc2VyRGVmYXVs' >> /tmp/ag.b64
+          printf '%s' 'dHMgYm9vbEZvcktleTpTaGVsbFJ1bnRpbWVEaXNhYmxlZERlZmF1bHRzS2V5XTsiIiIKICAgIG5ldyA9ICIiIisgKEJPT0wpaXNT' >> /tmp/ag.b64
+          printf '%s' 'aGVsbFJ1bnRpbWVEaXNhYmxlZEZvckRpYWdub3N0aWNzIHsKICAgIC8vIE1JTklTX05PX1NIRUxMOiBzZWxmLXNpZ25lZCBidWls' >> /tmp/ag.b64
+          printf '%s' 'ZHMgY2Fubm90IGdldCB0aGUgSklUIGVudGl0bGVtZW50LCBzbyB0aGUKICAgIC8vIGlTSCBrZXJuZWwgd291bGQgYWJvcnQgdGhl' >> /tmp/ag.b64
+          printf '%s' 'IHByb2Nlc3MgYXQgYm9vdC4gRm9yY2UgdGhlIHNoZWxsIG9mZi4KICAgIHJldHVybiBZRVM7CiAgICBzdGF0aWMgQk9PTCBkaXNh' >> /tmp/ag.b64
+          printf '%s' 'YmxlZDsKICAgIHN0YXRpYyBkaXNwYXRjaF9vbmNlX3Qgb25jZTsKICAgIGRpc3BhdGNoX29uY2UoJm9uY2UsIF57CiAgICAgICAg' >> /tmp/ag.b64
+          printf '%s' 'ZGlzYWJsZWQgPSBbTlNVc2VyRGVmYXVsdHMuc3RhbmRhcmRVc2VyRGVmYXVsdHMgYm9vbEZvcktleTpTaGVsbFJ1bnRpbWVEaXNh' >> /tmp/ag.b64
+          printf '%s' 'YmxlZERlZmF1bHRzS2V5XTsiIiIKICAgIGlmIG9sZCBpbiBzOgogICAgICAgIHdyaXRlKHAsIHMucmVwbGFjZShvbGQsIG5ldykp' >> /tmp/ag.b64
           printf '%s' 'CiAgICAgICAgbG9nLmFwcGVuZCgicGF0Y2hlZCAiICsgcCkKICAgIGVsc2U6CiAgICAgICAgbG9nLmFwcGVuZCgiTUlTUyBwYXR0' >> /tmp/ag.b64
-          printf '%s' 'ZXJuIGluICIgKyBwKQoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
-          printf '%s' 'PT0KIyAzLiBBSUNoYXRWaWV3TW9kZWwrUmVxdWVzdEJ1ZGdldCDph4znmoQgYCFgIOW8uuWItuino+WMhSDihpIg5a6J5YWo6buY' >> /tmp/ag.b64
-          printf '%s' '6K6kCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CnAgPSAic3Jj' >> /tmp/ag.b64
-          printf '%s' 'L2lvcy9BZ2VudC9DaGF0L0FJQ2hhdFZpZXdNb2RlbCtSZXF1ZXN0QnVkZ2V0LnN3aWZ0IgpzID0gcmVhZChwKQppZiBzIGFuZCAi' >> /tmp/ag.b64
-          printf '%s' 'TUlOSVNfTk9fQVBQR1JPVVAiIG5vdCBpbiBzOgogICAgbiA9IHMuY291bnQoIkFwcERpcmVjdG9yaWVzLmFwcEdyb3VwQ29udGFp' >> /tmp/ag.b64
-          printf '%s' 'bmVyKFNoYXJlZENvbnRhaW5lclN0b3JlLmFwcEdyb3VwSUQpISIpCiAgICBzMiA9IHMucmVwbGFjZSgKICAgICAgICAiQXBwRGly' >> /tmp/ag.b64
-          printf '%s' 'ZWN0b3JpZXMuYXBwR3JvdXBDb250YWluZXIoU2hhcmVkQ29udGFpbmVyU3RvcmUuYXBwR3JvdXBJRCkhIiwKICAgICAgICAiKEFw' >> /tmp/ag.b64
-          printf '%s' 'cERpcmVjdG9yaWVzLmFwcEdyb3VwQ29udGFpbmVyKFNoYXJlZENvbnRhaW5lclN0b3JlLmFwcEdyb3VwSUQpID8/IEZpbGVNYW5h' >> /tmp/ag.b64
-          printf '%s' 'Z2VyLmRlZmF1bHQudXJscyhmb3I6IC5kb2N1bWVudERpcmVjdG9yeSwgaW46IC51c2VyRG9tYWluTWFzaylbMF0pICAgLyogTUlO' >> /tmp/ag.b64
-          printf '%s' 'SVNfTk9fQVBQR1JPVVAgKi8iKQogICAgd3JpdGUocCwgIi8vIE1JTklTX05PX0FQUEdST1VQXG4iICsgczIpCiAgICBsb2cuYXBw' >> /tmp/ag.b64
-          printf '%s' 'ZW5kKCJwYXRjaGVkICVzICglZCBmb3JjZS11bndyYXBzKSIgJSAocCwgbikpCgojID09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
-          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIDQuIE1pbmlzQXBwLnN3aWZ0IOmHjCBtaWdyYXRlU2hhcmVkRGly' >> /tmp/ag.b64
-          printf '%s' 'VG9BcHBHcm91cCDnmoQgYCFgCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
-          printf '%s' 'PT09PT09CnAgPSAic3JjL2lvcy9NaW5pc0FwcC5zd2lmdCIKcyA9IHJlYWQocCkKaWYgcyBhbmQgIk1JTklTX05PX0FQUEdST1VQ' >> /tmp/ag.b64
-          printf '%s' 'IiBub3QgaW4gczoKICAgIHMyID0gcy5yZXBsYWNlKAogICAgICAgICdsZXQgY29udGFpbmVyID0gZm0uY29udGFpbmVyVVJMKGZv' >> /tmp/ag.b64
-          printf '%s' 'clNlY3VyaXR5QXBwbGljYXRpb25Hcm91cElkZW50aWZpZXI6ICJncm91cC5jb20ub3Blbm1pbmlzLmFwcCIpIScsCiAgICAgICAg' >> /tmp/ag.b64
-          printf '%s' 'J2d1YXJkIGxldCBjb250YWluZXIgPSBmbS5jb250YWluZXJVUkwoZm9yU2VjdXJpdHlBcHBsaWNhdGlvbkdyb3VwSWRlbnRpZmll' >> /tmp/ag.b64
-          printf '%s' 'cjogImdyb3VwLmNvbS5vcGVubWluaXMuYXBwIikgZWxzZSB7IHJldHVybiB9ICAvKiBNSU5JU19OT19BUFBHUk9VUCAqLycpCiAg' >> /tmp/ag.b64
-          printf '%s' 'ICBpZiBzMiAhPSBzOgogICAgICAgIHdyaXRlKHAsIHMyKQogICAgICAgIGxvZy5hcHBlbmQoInBhdGNoZWQgIiArIHApCgojID09' >> /tmp/ag.b64
-          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIDUuIOWFqOS7k+aJq+aP' >> /tmp/ag.b64
-          printf '%s' 'j++8muS7u+S9lSBjb250YWluZXJVUkwoLi4uKSEgIOmDveimgeaUueaIkCBndWFyZAojID09PT09PT09PT09PT09PT09PT09PT09' >> /tmp/ag.b64
-          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpwYXQgPSByZS5jb21waWxlKHInY29udGFpbmVyVVJMXChmb3JT' >> /tmp/ag.b64
-          printf '%s' 'ZWN1cml0eUFwcGxpY2F0aW9uR3JvdXBJZGVudGlmaWVyOlxzKihbXildKylcKSEnKQpmb3IgZiBpbiBnbG9iLmdsb2IoInNyYy8q' >> /tmp/ag.b64
-          printf '%s' 'Ki8qLnN3aWZ0IiwgcmVjdXJzaXZlPVRydWUpOgogICAgaWYgIi9UZXN0cy8iIGluIGY6IGNvbnRpbnVlCiAgICBzID0gcmVhZChm' >> /tmp/ag.b64
-          printf '%s' 'KQogICAgaWYgbm90IHM6IGNvbnRpbnVlCiAgICBpZiBwYXQuc2VhcmNoKHMpOgogICAgICAgICMg57KX5pq05pu/5o2i77ya5Yqg' >> /tmp/ag.b64
-          printf '%s' '5YWc5bqVCiAgICAgICAgczIgPSBwYXQuc3ViKGxhbWJkYSBtOiAiKEZpbGVNYW5hZ2VyLmRlZmF1bHQuY29udGFpbmVyVVJMKGZv' >> /tmp/ag.b64
-          printf '%s' 'clNlY3VyaXR5QXBwbGljYXRpb25Hcm91cElkZW50aWZpZXI6ICVzKSA/PyBGaWxlTWFuYWdlci5kZWZhdWx0LnVybHMoZm9yOiAu' >> /tmp/ag.b64
-          printf '%s' 'ZG9jdW1lbnREaXJlY3RvcnksIGluOiAudXNlckRvbWFpbk1hc2spWzBdKSIgJSBtLmdyb3VwKDEpLCBzKQogICAgICAgIHdyaXRl' >> /tmp/ag.b64
-          printf '%s' 'KGYsICIvLyBNSU5JU19OT19BUFBHUk9VUFxuIiArIHMyKQogICAgICAgIGxvZy5hcHBlbmQoInN3ZXB0ICIgKyBmKQoKIyA9PT09' >> /tmp/ag.b64
-          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIyA2LiBpU0gg5YaF5qC477ya' >> /tmp/ag.b64
-          printf '%s' '5by65Yi25YWz6Zet77yI5ZKM5LmL5YmNIGlwYSBwYXRjaCDnrYnku7fnmoTmupDnoIHnuqflgZrms5XvvIkKIyA9PT09PT09PT09' >> /tmp/ag.b64
-          printf '%s' 'PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcCA9ICJzcmMvaW9zL2lTSC9JU0hLZXJu' >> /tmp/ag.b64
-          printf '%s' 'ZWwubSIKcyA9IHJlYWQocCkKaWYgcyBhbmQgIk1JTklTX05PX1NIRUxMIiBub3QgaW4gczoKICAgIG9sZCA9ICIiIisgKEJPT0wp' >> /tmp/ag.b64
-          printf '%s' 'aXNTaGVsbFJ1bnRpbWVEaXNhYmxlZEZvckRpYWdub3N0aWNzIHsKICAgIHN0YXRpYyBCT09MIGRpc2FibGVkOwogICAgc3RhdGlj' >> /tmp/ag.b64
-          printf '%s' 'IGRpc3BhdGNoX29uY2VfdCBvbmNlOwogICAgZGlzcGF0Y2hfb25jZSgmb25jZSwgXnsKICAgICAgICBkaXNhYmxlZCA9IFtOU1Vz' >> /tmp/ag.b64
-          printf '%s' 'ZXJEZWZhdWx0cy5zdGFuZGFyZFVzZXJEZWZhdWx0cyBib29sRm9yS2V5OlNoZWxsUnVudGltZURpc2FibGVkRGVmYXVsdHNLZXld' >> /tmp/ag.b64
-          printf '%s' 'OyIiIgogICAgbmV3ID0gIiIiKyAoQk9PTClpc1NoZWxsUnVudGltZURpc2FibGVkRm9yRGlhZ25vc3RpY3MgewogICAgLy8gTUlO' >> /tmp/ag.b64
-          printf '%s' 'SVNfTk9fU0hFTEw6IHNlbGYtc2lnbmVkIGJ1aWxkcyBjYW5ub3QgZ2V0IHRoZSBKSVQgZW50aXRsZW1lbnQsIHNvIHRoZQogICAg' >> /tmp/ag.b64
-          printf '%s' 'Ly8gaVNIIGtlcm5lbCB3b3VsZCBhYm9ydCB0aGUgcHJvY2VzcyBhdCBib290LiBGb3JjZSB0aGUgc2hlbGwgb2ZmLgogICAgcmV0' >> /tmp/ag.b64
-          printf '%s' 'dXJuIFlFUzsKICAgIHN0YXRpYyBCT09MIGRpc2FibGVkOwogICAgc3RhdGljIGRpc3BhdGNoX29uY2VfdCBvbmNlOwogICAgZGlz' >> /tmp/ag.b64
-          printf '%s' 'cGF0Y2hfb25jZSgmb25jZSwgXnsKICAgICAgICBkaXNhYmxlZCA9IFtOU1VzZXJEZWZhdWx0cy5zdGFuZGFyZFVzZXJEZWZhdWx0' >> /tmp/ag.b64
-          printf '%s' 'cyBib29sRm9yS2V5OlNoZWxsUnVudGltZURpc2FibGVkRGVmYXVsdHNLZXldOyIiIgogICAgaWYgb2xkIGluIHM6CiAgICAgICAg' >> /tmp/ag.b64
-          printf '%s' 'd3JpdGUocCwgcy5yZXBsYWNlKG9sZCwgbmV3KSkKICAgICAgICBsb2cuYXBwZW5kKCJwYXRjaGVkICIgKyBwKQogICAgZWxzZToK' >> /tmp/ag.b64
-          printf '%s' 'ICAgICAgICBsb2cuYXBwZW5kKCJNSVNTIHBhdHRlcm4gaW4gIiArIHApCgpwcmludCgiXG4iLmpvaW4obG9nKSkKcHJpbnQoIj09' >> /tmp/ag.b64
-          printf '%s' 'PSBkb25lID09PSIpCg==' >> /tmp/ag.b64
+          printf '%s' 'ZXJuIGluICIgKyBwKQoKcHJpbnQoIlxuIi5qb2luKGxvZykpCnByaW50KCI9PT0gZG9uZSA9PT0iKQo=' >> /tmp/ag.b64
           printf "\n" >> /tmp/ag.b64
           python3 -c "import base64;open('/tmp/ag.py','wb').write(base64.b64decode(open('/tmp/ag.b64').read().strip()))"
           python3 /tmp/ag.py . || exit 1
-          echo '=== 校验 ==='
-          grep -c MINIS_NO_APPGROUP src/ios/Shared/Platform/AppDirectories.swift src/ios/Shared/SharedContainerStore.swift src/ios/Agent/Chat/AIChatViewModel+RequestBudget.swift 2>/dev/null || true
-          grep -c MINIS_NO_SHELL src/ios/iSH/ISHKernel.m || true
 
       - name: Archive
         run: |
